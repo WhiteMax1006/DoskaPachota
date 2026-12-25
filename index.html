@@ -7,32 +7,44 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
   :root {
-    --bg: #0D1117;
-    --surface: #131923;
-    --surface-2: #18202C;
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --text: #F1F5F9;
-    --muted: #94A3B8;
-    --accent-gold: #D4AF37;
-    --accent-gold-soft: rgba(212, 175, 55, 0.12);
-    --accent-emerald: #22C55E;
-    --accent-emerald-soft: rgba(34, 197, 94, 0.12);
-    --accent-crimson: #EF4444;
-    --accent-crimson-soft: rgba(239, 68, 68, 0.12);
-    --radius: 16px;
-    --radius-sm: 10px;
+    --bg: #F4F6FA;
+    --bg-grad: linear-gradient(180deg, #F8FAFF 0%, #EEF2F9 100%);
+    --surface: #FFFFFF;
+    --surface-soft: #F8FAFC;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.14);
+    --text: #0F172A;
+    --muted: #64748B;
+    --gold: #D4A017;
+    --gold-light: #FEF7DC;
+    --gold-border: rgba(212, 160, 23, 0.45);
+    --silver: #94A3B8;
+    --bronze: #CD7F32;
+    --green: #16A34A;
+    --green-soft: #ECFDF5;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+    --blue: #2563EB;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+    --shadow-gold: 0 18px 46px rgba(212, 160, 23, 0.18), 0 4px 14px rgba(15, 23, 42, 0.05);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-grad);
+    background-attachment: fixed;
     color: var(--text);
     line-height: 1.45;
     min-height: 100vh;
-    padding-bottom: 56px;
+    padding-bottom: 64px;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -40,96 +52,113 @@
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 50;
-    background: rgba(13, 17, 23, 0.88);
-    backdrop-filter: blur(14px);
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
     border-bottom: 1px solid var(--border);
   }
   .topbar-inner {
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 14px 20px;
+    padding: 13px 20px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
   }
-  .brand-title {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+  .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
-  .brand-emblem {
-    width: 8px;
-    height: 24px;
-    border-radius: 4px;
-    background: linear-gradient(180deg, #E5C158, #9E7B1B);
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
   }
-  .brand-sub {
-    font-size: 12px;
-    color: var(--muted);
-    margin-left: 18px;
-  }
+  .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+  .brand-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
 
   .period-bar {
     display: inline-flex;
-    background: var(--surface);
+    background: #F1F5F9;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 3px;
+    border-radius: 999px;
+    padding: 4px;
     gap: 2px;
   }
   .p-btn {
     border: none;
     background: transparent;
     color: var(--muted);
+    font-family: inherit;
     font-size: 13px;
-    font-weight: 600;
-    padding: 6px 13px;
-    border-radius: 9px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: background 0.18s ease, color 0.18s ease;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .p-btn:hover { color: var(--text); }
+  .p-btn:hover:not(.active) { color: var(--text); }
   .p-btn.active {
-    background: var(--surface-2);
+    background: #FFFFFF;
     color: var(--text);
-    box-shadow: inset 0 0 0 1px var(--border-strong);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
   }
 
   .actions { display: flex; gap: 8px; align-items: center; }
   .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: #FFFFFF;
     color: var(--text);
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 7px 14px;
-    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    box-shadow: var(--shadow-sm);
   }
-  .btn:hover { background: var(--surface-2); border-color: rgba(255,255,255,0.28); }
-  .btn:active { transform: scale(0.97); }
+  .btn:hover { transform: translateY(-1.5px); border-color: rgba(15, 23, 42, 0.24); box-shadow: var(--shadow-md); }
+  .btn:active { transform: scale(0.96); }
   .btn-gold {
-    background: rgba(212, 175, 55, 0.14);
-    border-color: rgba(212, 175, 55, 0.45);
-    color: #F3D576;
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.3);
   }
-  .btn-gold:hover { background: rgba(212, 175, 55, 0.22); }
+  .btn-gold:hover { box-shadow: 0 8px 24px rgba(217, 119, 6, 0.4); border-color: transparent; }
+  .btn-primary {
+    background: linear-gradient(135deg, #2563EB, #4F46E5);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+  }
   .btn-danger {
-    background: rgba(239, 68, 68, 0.12);
-    border-color: rgba(239, 68, 68, 0.35);
-    color: #FCA5A5;
+    background: var(--red-soft);
+    border-color: rgba(220, 38, 38, 0.25);
+    color: var(--red);
+    box-shadow: none;
   }
-  .btn-sm { padding: 5px 11px; font-size: 12px; }
+  .btn-danger:hover { background: var(--red); color: #fff; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
 
   .wrap {
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 22px 20px;
     display: flex;
@@ -146,202 +175,343 @@
   }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
-    border: 1px solid var(--border);
-    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
     color: var(--muted);
     font-size: 12px;
-    font-weight: 600;
-    padding: 5px 12px;
+    font-weight: 700;
+    padding: 6px 13px;
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.16s ease;
   }
+  .chip:hover { color: var(--text); border-color: rgba(15, 23, 42, 0.28); }
   .chip.active {
-    background: var(--text);
-    color: var(--bg);
-    border-color: var(--text);
+    background: #0F172A;
+    color: #FFFFFF;
+    border-color: #0F172A;
   }
   .summary-line {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
   .summary-line strong { color: var(--text); }
 
-  /* HERO BANNER: TOP BEST */
+  /* HERO BANNER: ДОСКА ПОЧЁТА (большая, светлая, праздничная) */
   .hero-board {
-    background: linear-gradient(180deg, #161C26 0%, #11161F 100%);
-    border: 1px solid rgba(212, 175, 55, 0.32);
-    border-radius: var(--radius);
-    padding: 26px 24px 28px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
-    animation: fadeIn 0.35s ease;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(150deg, #FFFFFF 0%, #FFFDF5 55%, #FFF8E1 100%);
+    border: 1.5px solid var(--gold-border);
+    border-radius: 26px;
+    padding: 30px 28px 32px;
+    box-shadow: var(--shadow-gold);
+    animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  .hero-board::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #F59E0B, #FDE047, #10B981, #3B82F6, #F59E0B);
+    background-size: 200% 100%;
+    animation: shimmerBar 6s linear infinite;
+  }
+  @keyframes shimmerBar {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
   .board-head {
     display: flex;
-    align-items: baseline;
+    align-items: flex-end;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 20px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(212, 160, 23, 0.22);
   }
   .board-label {
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--accent-gold);
+    letter-spacing: 0.14em;
+    color: #B45309;
   }
   .board-heading {
-    font-size: 23px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-top: 3px;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-top: 2px;
   }
   .board-meta {
-    font-size: 12.5px;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--muted);
   }
 
   .best-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
   }
   @media (max-width: 900px) { .best-grid { grid-template-columns: 1fr; } }
 
   .leader-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 20px 20px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    transition: transform 0.22s ease, border-color 0.22s ease;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .leader-card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.45); }
+  .leader-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -120%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+  .leader-card:hover::after { left: 160%; }
+  .leader-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+  }
   .leader-card.rank-1 {
-    border-color: rgba(212, 175, 55, 0.65);
-    background: linear-gradient(160deg, rgba(212, 175, 55, 0.08), var(--surface) 55%);
+    border: 2px solid #EAB308;
+    background: linear-gradient(165deg, #FFFDF0 0%, #FFFFFF 65%);
+    box-shadow: 0 14px 32px rgba(234, 179, 8, 0.22);
+    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both, goldPulse 3.6s ease-in-out infinite;
   }
+  @keyframes goldPulse {
+    0%, 100% { box-shadow: 0 12px 28px rgba(234, 179, 8, 0.18); }
+    50% { box-shadow: 0 16px 38px rgba(234, 179, 8, 0.34); }
+  }
+  .leader-card.rank-2 { border-color: #CBD5E1; }
+  .leader-card.rank-3 { border-color: #D6A574; }
 
-  .leader-top { display: flex; align-items: center; gap: 14px; }
+  .leader-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
   .photo-box {
     position: relative;
-    width: 68px;
-    height: 68px;
+    width: 96px;
+    height: 96px;
     flex-shrink: 0;
   }
   .photo {
-    width: 68px;
-    height: 68px;
-    border-radius: 14px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
     object-fit: cover;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-2);
-    color: var(--text);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    background: linear-gradient(135deg, #2563EB, #4F46E5);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .rank-1 .photo {
+    border-color: #FACC15;
+    box-shadow: 0 8px 24px rgba(234, 179, 8, 0.35);
+    background: linear-gradient(135deg, #F59E0B, #D97706);
   }
   .rank-tag {
     position: absolute;
-    top: -7px;
-    left: -7px;
-    padding: 2px 7px;
-    border-radius: 6px;
-    font-size: 11px;
+    bottom: -4px;
+    right: -4px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+  }
+  .leader-name {
+    font-size: 18px;
     font-weight: 800;
-    background: var(--surface-2);
-    border: 1px solid var(--border-strong);
+    letter-spacing: -0.015em;
     color: var(--text);
   }
-  .rank-1 .rank-tag {
-    background: var(--accent-gold);
-    color: #0D1117;
-    border-color: transparent;
+  .leader-reason {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    min-height: 20px;
   }
-
-  .leader-name { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-  .leader-reason { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
 
   .leader-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 12px;
+    gap: 8px;
+    padding-top: 14px;
     border-top: 1px solid var(--border);
   }
-  .metric-main { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .metric-main span { font-size: 12px; font-weight: 500; color: var(--muted); }
-  .pill {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 8px;
-    font-variant-numeric: tabular-nums;
-  }
-  .pill-ok { background: var(--accent-emerald-soft); color: #86EFAC; border: 1px solid rgba(34,197,94,0.3); }
-  .pill-mid { background: var(--accent-gold-soft); color: #FDE68A; border: 1px solid rgba(212,175,55,0.3); }
-  .pill-low { background: var(--accent-crimson-soft); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.3); }
+  .metric-main { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
+  .metric-main span { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .footer-right { display: flex; align-items: center; gap: 8px; }
 
-  /* COMPACT BANNER: TOP WORST */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pill-ok { background: var(--green-soft); color: #15803D; border: 1px solid rgba(22, 163, 74, 0.25); }
+  .pill-mid { background: var(--amber-soft); color: #B45309; border: 1px solid rgba(217, 119, 6, 0.25); }
+  .pill-low { background: var(--red-soft); color: #B91C1C; border: 1px solid rgba(220, 38, 38, 0.25); }
+
+  /* COMPACT BANNER: ЗОНА ВНИМАНИЯ (аккуратное выравнивание) */
   .warn-board {
-    background: var(--surface);
-    border: 1px solid rgba(239, 68, 68, 0.28);
-    border-radius: var(--radius);
-    padding: 18px 22px;
+    background: #FFFFFF;
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .warn-board .board-head {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
   }
   .warn-label {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #F87171;
+    color: var(--red);
   }
-  .warn-heading { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .warn-heading { font-size: 19px; font-weight: 800; color: var(--text); margin-top: 2px; }
 
   .warn-strip {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
   }
   @media (max-width: 900px) { .warn-strip { grid-template-columns: 1fr; } }
 
   .warn-card {
-    background: var(--bg);
+    background: #FFFFFF;
     border: 1px solid var(--border);
-    border-left: 3px solid var(--accent-crimson);
-    border-radius: 12px;
-    padding: 12px 14px;
+    border-left: 4px solid var(--red);
+    border-radius: 14px;
+    padding: 13px 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .warn-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .warn-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(220, 38, 38, 0.08); }
+  .warn-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
   .photo-sm {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
     object-fit: cover;
-    background: var(--surface-2);
+    background: #F1F5F9;
     color: var(--text);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
     flex-shrink: 0;
+    border: 1px solid var(--border);
   }
-  .warn-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .warn-reason { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .warn-info { min-width: 0; }
+  .warn-name { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .warn-reason { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Bottom CTA: Просмотреть список всех */
+  .bottom-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 4px;
+  }
+  .btn-expand-all {
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  /* Inline Expandable Full Table */
+  .full-list-panel {
+    width: 100%;
+    display: none;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.28s ease;
+  }
+  .full-list-panel.open { display: block; }
+  .full-list-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .full-list-title { font-size: 17px; font-weight: 800; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #F8FAFC; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .center { text-align: center; }
 
   /* Modals */
   .overlay {
@@ -352,8 +522,9 @@
     align-items: center;
     justify-content: center;
     padding: 16px;
-    background: rgba(2, 6, 12, 0.78);
+    background: rgba(15, 23, 42, 0.45);
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
   .overlay.open { display: flex; }
   .dialog {
@@ -361,12 +532,13 @@
     max-width: 520px;
     max-height: 88vh;
     overflow-y: auto;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    animation: fadeIn 0.2s ease;
+    background: #FFFFFF;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    animation: fadeUp 0.22s ease;
   }
   .dialog.wide { max-width: 920px; }
   .dialog-hdr {
@@ -377,21 +549,23 @@
     margin-bottom: 16px;
     border-bottom: 1px solid var(--border);
   }
-  .dialog-title { font-size: 17px; font-weight: 700; }
+  .dialog-title { font-size: 18px; font-weight: 800; }
 
   .detail-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
   .detail-photo {
     width: 84px;
     height: 84px;
-    border-radius: 16px;
+    border-radius: 50%;
     object-fit: cover;
-    background: var(--surface-2);
+    background: linear-gradient(135deg, #2563EB, #4F46E5);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 26px;
-    font-weight: 700;
-    border: 1px solid var(--border-strong);
+    font-weight: 800;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
   }
   .detail-grid {
     display: grid;
@@ -400,38 +574,36 @@
     margin-bottom: 14px;
   }
   .stat-box {
-    background: var(--bg);
+    background: #F8FAFC;
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 12px;
   }
-  .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-  .stat-val { font-size: 20px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  .stat-val { font-size: 20px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
   /* Admin tabs & forms */
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
   .a-pane { display: none; }
   .a-pane.active { display: block; }
   .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px; }
-  .fg label { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+  .fg label { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
   input, select {
     width: 100%;
-    padding: 8px 11px;
-    border-radius: 9px;
+    padding: 8px 12px;
+    border-radius: 10px;
     border: 1px solid var(--border-strong);
-    background: var(--bg);
+    background: #F8FAFC;
     color: var(--text);
-    font-size: 13px;
+    font-family: inherit;
+    font-size: 13.5px;
   }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
-  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
-  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  input:focus, select:focus { outline: none; border-color: var(--blue); background: #FFFFFF; }
   .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
   .photo-card {
-    background: var(--bg);
+    background: #F8FAFC;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 12px;
     display: flex;
     flex-direction: column;
@@ -445,22 +617,22 @@
     bottom: 22px;
     left: 50%;
     transform: translateX(-50%) translateY(14px);
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border-strong);
-    padding: 9px 18px;
+    background: #0F172A;
+    color: #FFFFFF;
+    padding: 10px 18px;
     border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
     opacity: 0;
     pointer-events: none;
     transition: all 0.2s ease;
     z-index: 400;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
 </style>
@@ -469,9 +641,12 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div>
-      <div class="brand-title"><span class="brand-emblem"></span><span id="siteTitle">Доска почёта склада</span></div>
-      <div class="brand-sub" id="siteSub">Итоговый рейтинг смены и периода</div>
+    <div class="brand">
+      <div class="brand-icon">🏆</div>
+      <div>
+        <div class="brand-title" id="siteTitle">Доска почёта склада</div>
+        <div class="brand-sub" id="siteSub">Итоговый рейтинг смены и периода</div>
+      </div>
     </div>
 
     <div class="period-bar" id="periodBar">
@@ -483,8 +658,7 @@
     </div>
 
     <div class="actions">
-      <button class="btn btn-sm" id="btnOpenRoster">Весь список</button>
-      <button class="btn btn-gold btn-sm" id="btnOpenAdmin">Управление</button>
+      <button class="btn btn-gold btn-sm" id="btnOpenAdmin">⚙️ Управление</button>
     </div>
   </div>
 </header>
@@ -495,11 +669,11 @@
     <div class="summary-line" id="summaryLine"></div>
   </div>
 
-  <!-- Большой баннер: ТОП лучших -->
+  <!-- Большой светлый баннер: Доска почёта -->
   <section class="hero-board">
     <div class="board-head">
       <div>
-        <div class="board-label">Лидеры рейтинга</div>
+        <div class="board-label">⭐ Гордость склада • Лучшие сотрудники</div>
         <h2 class="board-heading" id="honorTitle">Доска почёта</h2>
       </div>
       <div class="board-meta" id="periodLabel"></div>
@@ -507,9 +681,9 @@
     <div class="best-grid" id="bestGrid"></div>
   </section>
 
-  <!-- Компактный баннер: ТОП худших -->
+  <!-- Компактный баннер: Зона внимания -->
   <section class="warn-board">
-    <div class="board-head" style="margin-bottom:0; padding-bottom:10px;">
+    <div class="board-head">
       <div>
         <div class="warn-label">Требуют контроля</div>
         <h3 class="warn-heading" id="antiTitle">Зона внимания</h3>
@@ -518,6 +692,35 @@
     </div>
     <div class="warn-strip" id="worstStrip"></div>
   </section>
+
+  <!-- Кнопка снизу: Просмотреть список всех -->
+  <div class="bottom-cta-wrap">
+    <button class="btn btn-primary btn-expand-all" id="btnToggleAllList">📋 Просмотреть список всех</button>
+
+    <section class="full-list-panel" id="fullListPanel">
+      <div class="full-list-hdr">
+        <div class="full-list-title">Полный список сотрудников с детализацией</div>
+        <input type="text" id="inlineSearchInput" placeholder="Поиск по фамилии..." style="max-width:240px;">
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th class="center" style="width:52px;">#</th>
+              <th>Сотрудник</th>
+              <th class="num">Операций</th>
+              <th class="num">Часов</th>
+              <th class="num">В час</th>
+              <th class="num">Норма</th>
+              <th class="num">Эффективность</th>
+              <th class="center" style="width:90px;"></th>
+            </tr>
+          </thead>
+          <tbody id="inlineRosterBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 </main>
 
 <!-- Детализация по сотруднику -->
@@ -528,35 +731,6 @@
       <button class="btn btn-sm" onclick="closeModal('detailModal')">Закрыть</button>
     </div>
     <div id="detailBody"></div>
-  </div>
-</div>
-
-<!-- Полный список (по кнопке) -->
-<div class="overlay" id="rosterModal">
-  <div class="dialog wide">
-    <div class="dialog-hdr">
-      <div class="dialog-title">Полный рейтинг сотрудников</div>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <input type="text" id="searchInput" placeholder="Поиск по фамилии..." style="width:200px;">
-        <button class="btn btn-sm" onclick="closeModal('rosterModal')">Закрыть</button>
-      </div>
-    </div>
-    <div style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Сотрудник</th>
-            <th class="num">Операций</th>
-            <th class="num">Часов</th>
-            <th class="num">В час</th>
-            <th class="num">Эффективность</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="rosterBody"></tbody>
-      </table>
-    </div>
   </div>
 </div>
 
@@ -783,7 +957,6 @@ function render() {
   const target = getPeriodsForView();
   currentRows = aggregate(target);
 
-  // Chips
   const chipsEl = document.getElementById("periodChips");
   if (activeMode === "month" || activeMode === "week" || activeMode === "day") {
     const pool = periods.filter(p => (p.type || "month") === activeMode);
@@ -807,22 +980,23 @@ function render() {
   const topN = Math.max(1, Math.min(6, Number(settings.topCount) || 3));
   const best = currentRows.slice(0, topN);
   const worst = currentRows.length > topN ? currentRows.slice(-3).reverse() : [...currentRows].reverse().slice(0, 3);
+  const medals = ["🥇", "🥈", "🥉"];
 
   document.getElementById("bestGrid").innerHTML = best.map((r, i) => `
-    <article class="leader-card ${i === 0 ? "rank-1" : ""}">
+    <article class="leader-card rank-${i + 1}" style="animation-delay:${i * 70}ms">
       <div class="leader-top">
         <div class="photo-box">
           ${avatar(r.name, "photo")}
-          <div class="rank-tag">#${i + 1}</div>
+          <div class="rank-tag">${medals[i] || (i + 1)}</div>
         </div>
-        <div style="min-width:0;">
+        <div style="min-width:0; width:100%;">
           <div class="leader-name">${esc(r.name)}</div>
           <div class="leader-reason">${esc(reasonText(r, true))}</div>
         </div>
       </div>
       <div class="leader-footer">
         <div class="metric-main">${r.rate.toFixed(1)} <span>оп./ч</span></div>
-        <div style="display:flex; align-items:center; gap:8px;">
+        <div class="footer-right">
           <span class="pill ${pillClass(r.eff)}">${r.eff.toFixed(1)}%</span>
           <button class="btn btn-sm" onclick="openDetail('${esc(r.name).replace(/'/g,"\'")}')">Подробнее</button>
         </div>
@@ -834,18 +1008,51 @@ function render() {
     <article class="warn-card">
       <div class="warn-left">
         ${avatar(r.name, "photo-sm")}
-        <div style="min-width:0;">
+        <div class="warn-info">
           <div class="warn-name">${esc(r.name)}</div>
           <div class="warn-reason">${esc(reasonText(r, false))}</div>
         </div>
       </div>
-      <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+      <div class="footer-right" style="flex-shrink:0;">
         <span class="pill ${pillClass(r.eff)}">${r.eff.toFixed(1)}%</span>
         <button class="btn btn-sm" onclick="openDetail('${esc(r.name).replace(/'/g,"\'")}')">Детали</button>
       </div>
     </article>
   `).join("") || `<div style="color:var(--muted);">Нет данных</div>`;
+
+  renderInlineRoster();
 }
+
+function renderInlineRoster() {
+  const q = (document.getElementById("inlineSearchInput")?.value || "").toLowerCase().trim();
+  const list = q ? currentRows.filter(r => r.name.toLowerCase().includes(q)) : currentRows;
+  document.getElementById("inlineRosterBody").innerHTML = list.map(r => {
+    const rank = currentRows.findIndex(x => x.name === r.name) + 1;
+    return `
+      <tr>
+        <td class="center"><strong>#${rank}</strong></td>
+        <td><strong>${esc(r.name)}</strong>${notes[r.name] ? `<div style="font-size:11.5px;color:var(--muted);">${esc(notes[r.name])}</div>` : ""}</td>
+        <td class="num">${Math.round(r.ops).toLocaleString("ru-RU")}</td>
+        <td class="num">${Math.round(r.hrs).toLocaleString("ru-RU")}</td>
+        <td class="num">${r.rate.toFixed(1)}</td>
+        <td class="num">${settings.norm}</td>
+        <td class="num"><span class="pill ${pillClass(r.eff)}">${r.eff.toFixed(1)}%</span></td>
+        <td class="center"><button class="btn btn-sm" onclick="openDetail('${esc(r.name).replace(/'/g,"\'")}')">Детали</button></td>
+      </tr>
+    `;
+  }).join("") || `<tr><td colspan="8" class="center" style="color:var(--muted);padding:16px;">Ничего не найдено</td></tr>`;
+}
+
+document.getElementById("btnToggleAllList").addEventListener("click", () => {
+  const panel = document.getElementById("fullListPanel");
+  const isOpen = panel.classList.toggle("open");
+  document.getElementById("btnToggleAllList").textContent = isOpen ? "🔼 Скрыть список всех" : "📋 Просмотреть список всех";
+  if (isOpen) {
+    renderInlineRoster();
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+document.getElementById("inlineSearchInput").addEventListener("input", renderInlineRoster);
 
 window.pickPeriod = function(id) { activePeriodId = id; render(); };
 
@@ -857,9 +1064,9 @@ window.openDetail = function(name) {
     <div class="detail-hero">
       ${avatar(r.name, "detail-photo")}
       <div>
-        <div style="font-size:19px; font-weight:700;">${esc(r.name)}</div>
+        <div style="font-size:20px; font-weight:800;">${esc(r.name)}</div>
         <div style="font-size:13px; color:var(--muted); margin-top:4px;">Место в рейтинге: <strong>#${idx + 1}</strong> из ${currentRows.length}</div>
-        ${notes[r.name] ? `<div style="font-size:13px; color:#F3D576; margin-top:6px;">${esc(notes[r.name])}</div>` : ""}
+        ${notes[r.name] ? `<div style="font-size:13px; color:#B45309; margin-top:6px; font-weight:600;">${esc(notes[r.name])}</div>` : ""}
       </div>
     </div>
     <div class="detail-grid">
@@ -867,36 +1074,10 @@ window.openDetail = function(name) {
       <div class="stat-box"><div class="stat-lbl">Часов</div><div class="stat-val">${Math.round(r.hrs).toLocaleString("ru-RU")}</div></div>
       <div class="stat-box"><div class="stat-lbl">Эффективность</div><div class="stat-val">${r.eff.toFixed(1)}%</div></div>
     </div>
-    <div style="font-size:13px; color:var(--muted);">Выработка: <strong style="color:var(--text);">${r.rate.toFixed(1)} оп./ч</strong> при норме <strong style="color:var(--text);">${settings.norm} оп./ч</strong>.</div>
+    <div style="font-size:13.5px; color:var(--muted);">Выработка: <strong style="color:var(--text);">${r.rate.toFixed(1)} оп./ч</strong> при норме <strong style="color:var(--text);">${settings.norm} оп./ч</strong>.</div>
   `;
   document.getElementById("detailModal").classList.add("open");
 };
-
-document.getElementById("btnOpenRoster").addEventListener("click", () => {
-  document.getElementById("searchInput").value = "";
-  renderRoster();
-  document.getElementById("rosterModal").classList.add("open");
-});
-document.getElementById("searchInput").addEventListener("input", renderRoster);
-
-function renderRoster() {
-  const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-  const list = q ? currentRows.filter(r => r.name.toLowerCase().includes(q)) : currentRows;
-  document.getElementById("rosterBody").innerHTML = list.map(r => {
-    const rank = currentRows.findIndex(x => x.name === r.name) + 1;
-    return `
-      <tr>
-        <td><strong>#${rank}</strong></td>
-        <td><strong>${esc(r.name)}</strong></td>
-        <td class="num">${Math.round(r.ops).toLocaleString("ru-RU")}</td>
-        <td class="num">${Math.round(r.hrs).toLocaleString("ru-RU")}</td>
-        <td class="num">${r.rate.toFixed(1)}</td>
-        <td class="num"><span class="pill ${pillClass(r.eff)}">${r.eff.toFixed(1)}%</span></td>
-        <td class="num"><button class="btn btn-sm" onclick="openDetail('${esc(r.name).replace(/'/g,"\'")}')">Детали</button></td>
-      </tr>
-    `;
-  }).join("");
-}
 
 document.querySelectorAll(".p-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -940,7 +1121,7 @@ function renderAdmin() {
   document.getElementById("setMinHrs").value = settings.minHrs;
 
   document.getElementById("adminPeriodsList").innerHTML = periods.map((p, i) => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;background:#F8FAFC;border:1px solid var(--border);">
       <div><strong>${esc(p.name)}</strong> <span style="color:var(--muted);font-size:12px;">(${p.type || "month"} · ${(p.rows||[]).length} чел.)</span></div>
       <button class="btn btn-danger btn-sm" onclick="delPeriod(${i})">Удалить</button>
     </div>
